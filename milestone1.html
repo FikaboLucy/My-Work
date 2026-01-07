@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<title>Responsive Gallery with Sidebar & Menu</title>
+<style>
+  :root{
+    --sidebar-w: 92px;
+    --gap: 18px;
+    --bg: #ffffff;
+    --divider: #e9e9ea;
+    --accent: #111;
+  }
+
+  *{box-sizing:border-box}
+  html,body{height:100%; margin:0; background:var(--bg); font-family:Inter, system-ui, Arial;}
+  
+  .app {
+    display:flex;
+    height:100vh;
+    width:100%;
+    overflow:hidden;
+  }
+
+  
+  .sidebar {
+    width:var(--sidebar-w);
+    min-width:var(--sidebar-w);
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 8px;
+    position:relative;
+    z-index:5;
+    background:transparent;
+  }
+
+  
+  .logo img {
+  width: 70px;     
+  height: auto;
+}
+
+  
+  .menu-btn {
+    font-size:26px;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    height:48px;
+    width:48px;
+    border-radius:10px;
+    user-select:none;
+  }
+
+  
+  .social img {
+    width: 26px;          
+    height: 26px;
+    object-fit: contain;
+    transition: 0.25s ease;
+}
+
+.social img:hover {
+    filter: none;          
+    transform: scale(1.15);
+}
+
+
+  
+  .divider {
+    width:1.6px;
+    background:var(--divider);
+  }
+
+
+  .gallery-wrap{
+    flex:1;
+    display:flex;
+    align-items:stretch;
+    background:var(--bg);
+    min-width:0; 
+  }
+
+  .gallery {
+    padding:28px;
+    width:100%;
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap:var(--gap);
+    align-content:start;
+    overflow:auto;
+  }
+
+  
+  .card{
+    width:100%;
+    border-radius:12px;
+    overflow:hidden;
+    background:#f6f6f6;
+    display:block;
+    position:relative;
+  }
+
+  
+  .card .img{
+    display:block;
+    width:100%;
+    aspect-ratio: 4/3; 
+    object-fit:cover;
+    height:100%;
+  }
+
+  
+  .card:hover{ transform: translateY(-6px); transition:transform .22s ease; box-shadow:0 8px 20px rgba(0,0,0,0.08) }
+
+ 
+  @media (min-width:1400px){
+    .gallery { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap:26px; padding:36px; }
+  }
+
+  /*MENU OVERLAY*/
+  .menu-overlay{
+    position:fixed;
+    inset:0;
+    display:none;              
+    align-items:center;
+    justify-content:center;
+    z-index:40;
+  }
+  .menu-overlay.show{ display:flex; background: rgba(255,255,255,0.95); }
+
+  .menu-panel{
+    width:100%;
+    max-width:920px;
+    padding:36px;
+    position:relative;
+    text-align:left;
+  }
+
+  .close-btn{
+    position:absolute;
+    top:18px;
+    right:18px;
+    font-size:26px;
+    cursor:pointer;
+  }
+
+  .menu-panel h2{ margin:0 0 14px 0; font-size:28px; letter-spacing:1px; color:var(--accent)}
+  .menu-list{ list-style:none; padding:0; margin:22px 0; display:flex; flex-direction:column; gap:14px}
+  .menu-list li{ font-size:20px; cursor:pointer; color:#333 }
+
+  
+  body.menu-open{ overflow:hidden; }
+
+  @media(max-width:700px){
+    .sidebar{
+      position:relative;
+      width:100%;
+      min-width:0;
+      height:68px;
+      flex-direction:row;
+      align-items:center;
+      gap:12px;
+      padding:10px 14px;
+      justify-content:space-between;
+    }
+    .logo{writing-mode:horizontal-tb; transform:none; font-size:16px}
+    .divider{ display:none }
+    .app{ flex-direction:column; }
+    .gallery { padding:12px; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap:12px; }
+    .menu-panel{ padding:20px; max-width:100%; }
+  }
+
+  
+  .menu-overlay .menu-panel{ background:transparent; }
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  
+  <aside class="sidebar" aria-label="sidebar">
+    <div class="logo">
+      <img src="assets/images/1760596086704.jpg" alt="Logo">
+    </div>
+
+    <div class="menu-btn" id="menuBtn" role="button" aria-label="Open menu" tabindex="0">☰</div>
+
+    <div class="social">
+  <a href="#" title="Facebook"><img src="assets/icons/facebook.png" alt="Facebook"></a>
+  <a href="#" title="Instagram"><img src="assets/icons/instagram.png" alt="Instagram"></a>
+  <a href="#" title="Twitter"><img src="assets/icons/tik-tok.png" alt="Twitter"></a>
+</div>
+
+
+  </aside>
+
+  <div class="divider" aria-hidden="true"></div>
+
+  
+  <div class="gallery-wrap">
+    <main class="gallery" id="gallery">
+      <a class="card" href="#"><img class="img" src="https://picsum.photos/id/1011/1200/900" alt="img1"></a>
+      <a class="card" href="#"><img class="img" src="https://picsum.photos/id/1018/1200/900" alt="img2"></a>
+      <a class="card" href="#"><img class="img" src="https://picsum.photos/id/1025/1200/900" alt="img3"></a>
+      <a class="card" href="#"><img class="img" src="https://picsum.photos/id/1039/1200/900" alt="img4"></a>
+      <a class="card" href="#"><img class="img" src="https://picsum.photos/id/1043/1200/900" alt="img5"></a>
+      <a class="card" href="#"><img class="img" src="https://picsum.photos/id/1052/1200/900" alt="img6"></a>
+      <a class="card" href="#"><img class="img" src="https://picsum.photos/id/1067/1200/900" alt="img7"></a>
+      <a class="card" href="#"><img class="img" src="https://picsum.photos/id/1074/1200/900" alt="img8"></a>
+    </main>
+  </div>
+
+</div>
+
+<div class="menu-overlay" id="menuOverlay" aria-hidden="true">
+  <div class="menu-panel" role="dialog" aria-modal="true" aria-label="Main menu">
+    <div class="close-btn" id="closeBtn" role="button" tabindex="0" aria-label="Close menu">✕</div>
+    <h2>Menu</h2>
+    <ul class="menu-list">
+      <li>Home</li>
+      <li>Portfolio</li>
+      <li>Shop</li>
+      <li>About</li>
+      <li>Contact</li>
+    </ul>
+    <p style="color:#666; margin-top:10px">Tap ✕ to close</p>
+  </div>
+</div>
+
+<script>
+  
+  const menuBtn = document.getElementById('menuBtn');
+  const overlay = document.getElementById('menuOverlay');
+  const closeBtn = document.getElementById('closeBtn');
+
+  function openMenu(){
+    overlay.classList.add('show');
+    overlay.setAttribute('aria-hidden','false');
+    document.body.classList.add('menu-open');
+    closeBtn.focus();
+  }
+  function closeMenu(){
+    overlay.classList.remove('show');
+    overlay.setAttribute('aria-hidden','true');
+    document.body.classList.remove('menu-open');
+    menuBtn.focus();
+  }
+
+  menuBtn.addEventListener('click', openMenu);
+  closeBtn.addEventListener('click', closeMenu);
+
+  
+  document.addEventListener('keydown', (e)=>{
+    if(e.key === 'Escape' && overlay.classList.contains('show')) closeMenu();
+    if((e.key === 'Enter' || e.key === ' ') && document.activeElement === menuBtn) {
+      e.preventDefault();
+      openMenu();
+    }
+  });
+
+  overlay.addEventListener('click', (ev)=>{
+    if(ev.target === overlay) closeMenu();
+  });
+
+</script>
+
+</body>
+</html>
+
+
